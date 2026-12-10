@@ -1,5 +1,10 @@
 package com.distributedsystems.catalogservice.repository;
 
-public class GameRepository {
-    // Boiler plate
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.distributedsystems.catalogservice.entity.Game;
+
+public interface GameRepository extends JpaRepository<Game, UUID> {
 }
