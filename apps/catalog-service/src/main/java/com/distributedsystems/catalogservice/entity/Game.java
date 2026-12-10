@@ -1,6 +1,9 @@
 package com.distributedsystems.catalogservice.entity;
 
+import java.time.LocalDate;
 import java.util.UUID;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -21,5 +24,12 @@ public class Game {
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(columnDefinition = "BINARY(16)", updatable = false, nullable = false)
     private UUID id;
+
+    private String name;
+
+    private String genre;
+
+    @JsonFormat(pattern = "dd/MM/yyyy")
+    private LocalDate releaseDate;
 
 }
