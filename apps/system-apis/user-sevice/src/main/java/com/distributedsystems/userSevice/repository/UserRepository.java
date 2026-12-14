@@ -1,0 +1,11 @@
+package com.distributedsystems.userSevice.repository;
+
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.distributedsystems.userSevice.entity.User;
+
+public interface UserRepository extends JpaRepository<User, UUID> {
+
+}
