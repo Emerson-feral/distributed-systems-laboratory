@@ -5,7 +5,6 @@ import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -30,5 +29,4 @@ public class Game {
 
     @JsonFormat(pattern = "dd/MM/yyyy")
     private LocalDate releaseDate;
-
 }
