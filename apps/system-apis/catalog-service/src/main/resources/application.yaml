@@ -2,8 +2,13 @@ spring:
   application:
     name: catalog-service
 
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
   config:
-    import: optional:file:../../.env[.properties]
+    import: optional:file:../../../.env[.properties]
 
   datasource:
     url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}

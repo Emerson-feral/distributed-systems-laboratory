@@ -12,11 +12,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
-@RequestMapping("/catalog")
+@RequestMapping("/game")
 @RequiredArgsConstructor
 public class GameController {
 
@@ -30,6 +33,11 @@ public class GameController {
     @GetMapping
     public List<Game> getGames() {
         return service.getGames();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Game> getGameByID(@PathVariable UUID id) {
+        return service.getGameByID(id);
     }
 
 }
