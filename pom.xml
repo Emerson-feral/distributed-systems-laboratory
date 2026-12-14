@@ -24,10 +24,8 @@
     </properties>
 
     <modules>
-        <module>apps/identity-service</module>
-        <module>apps/catalog-service</module>
-        <module>apps/purchase-service</module>
-        <module>libs/common</module>
+        <module>apps/system-apis/catalog-service</module>
+        <module>apps/system-apis/user-sevice</module>
     </modules>
 
 </project>
