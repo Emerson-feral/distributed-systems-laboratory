@@ -1,11 +1,30 @@
 services:
-  postgres:
+  postgres-catalog:
     image: postgres:18
-    container_name: Postgres
+    container_name: postgres-catalog
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${CATALOG_DB_USER}
+      POSTGRES_PASSWORD: ${CATALOG_DB_PASSWORD}
+      POSTGRES_DB: ${CATALOG_DB_NAME}
     ports:
-      - "${DB_PORT}:5432"
+      - "${CATALOG_DB_PORT}:5432"
+    volumes:
+      - postgres-catalog-data:/var/lib/postgresql
+
+  postgres-user:
+    image: postgres:18
+    container_name: postgres-user
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${USER_DB_USER}
+      POSTGRES_PASSWORD: ${USER_DB_PASSWORD}
+      POSTGRES_DB: ${USER_DB_NAME}
+    ports:
+      - "${USER_DB_PORT}:5432"
+    volumes:
+      - postgres-user-data:/var/lib/postgresql
+
+volumes:
+  postgres-catalog-data:
+  postgres-user-data:
