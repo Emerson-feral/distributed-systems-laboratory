@@ -14,3 +14,9 @@ spring:
     url: jdbc:postgresql://${CATALOG_DB_HOST}:${CATALOG_DB_PORT}/${CATALOG_DB_NAME}
     username: ${CATALOG_DB_USER}
     password: ${CATALOG_DB_PASSWORD}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/distributedsystems
