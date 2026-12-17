@@ -8,7 +8,7 @@ spring:
       ddl-auto: update
 
   config:
-    import: optional:file:../../../.env[.properties]
+    import: optional:file:.env[.properties],optional:file:../../../.env[.properties]
 
   datasource:
     url: jdbc:postgresql://${USER_DB_HOST}:${USER_DB_PORT}/${USER_DB_NAME}
@@ -21,6 +21,10 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:9090/realms/distributedsystems
+
+logging:
+  level:
+    org.springframework.security: TRACE
           
 keycloak:
   server-url: ${KEYCLOAK_SERVER_URL}
