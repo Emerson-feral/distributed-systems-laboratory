@@ -30,16 +30,15 @@ public class User {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Column(name = "keycloak_id", nullable = false, unique = true)
+    private String keycloakId;
+
     @Column(nullable = false)
     private String userName;
 
     @Email
     @Column(nullable = false, unique = true)
     private String email;
-
-    @Column(nullable = false)
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private String password;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
