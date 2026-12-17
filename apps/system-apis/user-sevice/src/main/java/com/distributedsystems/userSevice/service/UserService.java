@@ -5,9 +5,12 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
+import com.distributedsystems.userSevice.dto.UserRequestDto;
 import com.distributedsystems.userSevice.entity.User;
+import com.distributedsystems.userSevice.identity.UserIdentityService;
 import com.distributedsystems.userSevice.repository.UserRepository;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -15,9 +18,32 @@ import lombok.RequiredArgsConstructor;
 public class UserService {
 
     private final UserRepository repository;
+    private final UserIdentityService identityService;
 
-    public User createUser(User user) {
-        return repository.save(user);
+    @Transactional
+    public User createUser(UserRequestDto request) {
+
+        if (repository.existsByEmail(request.email())) {
+            throw new RuntimeException("Email already registered");
+        }
+
+        String identityId = identityService.createUser(request);
+
+        try {
+
+            User user = new User();
+
+            user.setKeycloakId(identityId);
+            user.setUserName(request.userName());
+            user.setEmail(request.email());
+
+            return repository.save(user);
+
+        } catch (RuntimeException exception) {
+            identityService.deleteUser(identityId);
+
+            throw exception;
+        }
     }
 
     public Optional<User> getUserByID(UUID id) {
