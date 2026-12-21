@@ -27,6 +27,8 @@ public class UserService {
             throw new RuntimeException("Email already registered");
         }
 
+        // Possible problem that may save on the keycloak but dont save in the DB with
+        // somenthing went wrong in the way
         String identityId = identityService.createUser(request);
 
         try {
