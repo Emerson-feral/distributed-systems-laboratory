@@ -26,6 +26,7 @@
     <modules>
         <module>apps/system-apis/catalog-service</module>
         <module>apps/system-apis/user-sevice</module>
+        <module>apps/system-apis/library-service</module>
         <module>shared/security/security-spring-boot-starter</module>
     </modules>
 
