@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: library-service
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  config:
+    import: optional:file:../../../.env[.properties]
+  
+  datasource:
+    url: jdbc:postgresql://${LIBRARY_DB_HOST}:${LIBRARY_DB_PORT}/${LIBRARY_DB_NAME}
+    username: ${LIBRARY_DB_USER}
+    password: ${LIBRARY_DB_PASSWORD}
+  
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/distributedsystems
