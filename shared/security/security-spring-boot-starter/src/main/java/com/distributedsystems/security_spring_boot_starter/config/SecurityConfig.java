@@ -1,7 +1,5 @@
 package com.distributedsystems.security_spring_boot_starter.config;
 
-import org.springframework.security.config.Customizer;
-
 import java.util.Collection;
 import java.util.Map;
 import java.util.stream.Collectors;
