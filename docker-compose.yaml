@@ -37,6 +37,19 @@ services:
       - "${LIBRARY_DB_PORT}:5432"
     volumes:
       - postgres-library-data:/var/lib/postgresql
+  
+  postgres-order:
+    image: postgres:18
+    container_name: postgres-order
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${ORDER_DB_USER}
+      POSTGRES_PASSWORD: ${ORDER_DB_PASSWORD}
+      POSTGRES_DB: ${ORDER_DB_NAME}
+    ports:
+      - "${ORDER_DB_PORT}:5432"
+    volumes:
+      - postgres-order-data:/var/lib/postgresql
 
   keycloak:
     image: quay.io/keycloak/keycloak:25.0.5
@@ -57,3 +70,4 @@ volumes:
   postgres-catalog-data:
   postgres-user-data:
   postgres-library-data:
+  postgres-order-data:
