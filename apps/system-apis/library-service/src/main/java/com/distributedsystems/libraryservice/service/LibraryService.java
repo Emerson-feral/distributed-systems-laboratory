@@ -1,6 +1,5 @@
 package com.distributedsystems.libraryservice.service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -8,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import com.distributedsystems.libraryservice.dto.LibraryRequestDto;
 import com.distributedsystems.libraryservice.entity.Library;
+import com.distributedsystems.libraryservice.enums.AcquisitionType;
+import com.distributedsystems.libraryservice.exception.GameAlreadyInLibraryException;
 import com.distributedsystems.libraryservice.repository.LibraryRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -22,13 +23,17 @@ public class LibraryService {
         return repository.findByUserId(userId);
     }
 
-    public void postUserLibrary(LibraryRequestDto request) {
+    public Library postUserLibrary(LibraryRequestDto request) {
+
+        if (repository.existsByUserIdAndGameId(request.userId(), request.gameId())) {
+            throw new GameAlreadyInLibraryException();
+        }
 
         Library library = new Library();
         library.setUserId(request.userId());
         library.setGameId(request.gameId());
-        library.setAcquisitionType(request.acquisitionType());
+        library.setAcquisitionType(AcquisitionType.valueOf(request.acquisitionType()));
 
-        repository.save(library);
+        return repository.save(library);
     }
 }
