@@ -9,4 +9,6 @@ import java.util.List;
 
 public interface LibraryRepository extends JpaRepository<Library, UUID> {
     List<Library> findByUserId(UUID userId);
+
+    Boolean existsByUserIdAndGameId(UUID userId, UUID gameId);
 }
